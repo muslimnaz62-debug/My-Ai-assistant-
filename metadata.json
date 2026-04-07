@@ -1,0 +1,5 @@
+{
+  "name": "Nova AI Assistant",
+  "description": "A powerful personal AI assistant for productivity, creative writing, and general knowledge.",
+  "requestFramePermissions": ["microphone", "camera", "geolocation"]
+}

@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-accent: var(--accent-color);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+:root {
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f3f5;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --border-color: #e5e7eb;
+  --accent-color: #3b82f6; /* Default Blue */
+  --accent-color-rgb: 59, 130, 246;
+  --accent-foreground: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+.dark {
+  --bg-primary: #030712;
+  --bg-secondary: #0f172a;
+  --bg-tertiary: #1e293b;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #6b7280;
+  --border-color: #1f2937;
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300 antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.glass {
+  @apply backdrop-blur-xl bg-[var(--glass-bg)] border border-[var(--glass-border)] shadow-xl;
+}
+
+.markdown-body {
+  @apply text-[15px] leading-relaxed;
+}
+
+.markdown-body p {
+  @apply mb-4 last:mb-0;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply font-display font-bold mb-3 mt-6 first:mt-0 text-[var(--text-primary)];
+}
+
+.markdown-body h1 { @apply text-2xl; }
+.markdown-body h2 { @apply text-xl; }
+.markdown-body h3 { @apply text-lg; }
+
+.markdown-body code {
+  @apply font-mono bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-[0.85em] text-accent font-medium;
+}
+
+.markdown-body pre {
+  @apply bg-gray-900 text-gray-100 p-5 rounded-2xl overflow-x-auto my-5 shadow-lg border border-white/5;
+}
+
+.markdown-body pre code {
+  @apply bg-transparent p-0 text-gray-100 text-[0.9em];
+}
+
+.markdown-body ul, .markdown-body ol {
+  @apply mb-4 ml-6 space-y-2;
+}
+
+.markdown-body ul {
+  @apply list-disc;
+}
+
+.markdown-body ol {
+  @apply list-decimal;
+}
+
+.markdown-body blockquote {
+  @apply border-l-4 border-accent/30 pl-4 py-1 italic text-[var(--text-secondary)] bg-accent/5 rounded-r-lg my-4;
+}
+
+.markdown-body table {
+  @apply w-full border-collapse mb-4 overflow-hidden rounded-xl border border-[var(--border-color)];
+}
+
+.markdown-body th {
+  @apply bg-[var(--bg-tertiary)] p-3 text-left font-bold text-xs uppercase tracking-wider border-b border-[var(--border-color)];
+}
+
+.markdown-body td {
+  @apply p-3 border-b border-[var(--border-color)] text-sm;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  @apply w-1.5;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-[var(--border-color)] rounded-full hover:bg-[var(--text-muted)];
+}
